@@ -1,0 +1,7 @@
+dist
+.output
+.vinxi
+node_modules
+package-lock.json
+bun.lock
+routeTree.gen.js
