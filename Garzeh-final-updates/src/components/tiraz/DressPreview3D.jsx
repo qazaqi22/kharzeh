@@ -99,7 +99,7 @@ function populateDressGroup(THREE, group, rawDesign) {
   innerFormMesh.position.y = 1.33;
   group.add(innerFormMesh);
 
-  if (design.hasShawl && design.shawlStyle === "Head shawl") {
+  if (design.hasShawl) {
     const headGeo = new THREE.SphereGeometry(0.105, 24, 20);
     headGeo.scale(0.86, 1.15, 0.96);
     const headMesh = new THREE.Mesh(headGeo, formMat);
@@ -204,6 +204,32 @@ function populateDressGroup(THREE, group, rawDesign) {
     const shawlMesh = new THREE.Mesh(shawlGeo, shawlMat);
     shawlMesh.castShadow = true;
     group.add(shawlMesh);
+    if (shawlData.coinPositions.length > 0) {
+      const shawlCoinGeo = new THREE.CylinderGeometry(
+        0.015, 0.015, 0.003, 24
+      );
+    
+      shawlCoinGeo.rotateX(Math.PI / 2);
+    
+      const shawlCoinMat = new THREE.MeshStandardMaterial({
+        color: "#e5b94e",
+        metalness: 0.65,
+        roughness: 0.28,
+      });
+    
+      for (const cp of shawlData.coinPositions) {
+        const coin = new THREE.Mesh(shawlCoinGeo, shawlCoinMat);
+    
+        coin.position.set(
+          cp.x + Math.cos(cp.angle) * 0.005,
+          cp.y - 0.015,
+          cp.z + Math.sin(cp.angle) * 0.005
+        );
+    
+        coin.rotation.y = Math.PI / 2 - cp.angle;
+        group.add(coin);
+      }
+    }
 
     if (shawlData.fringePositions.length > 0) {
       const tasselGeo = new THREE.CylinderGeometry(0.0025, 0.0018, 0.05, 6);

@@ -3,7 +3,7 @@ import { StoryPage } from "@/components/tiraz/Editorial";
 export const Route = createFileRoute("/our-story")({
     head: () => ({
         meta: [
-            { title: "Our Palestinian Roots — Garzeh" },
+            { title: "Ghurza" },
             {
                 name: "description",
                 content: "The Palestinian craft, women, and embroidery heritage behind the Garzeh atelier.",

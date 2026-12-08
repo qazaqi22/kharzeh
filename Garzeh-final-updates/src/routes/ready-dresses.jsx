@@ -3,7 +3,7 @@ import { CollectionPage } from "@/components/tiraz/Collection";
 export const Route = createFileRoute("/ready-dresses")({
     head: () => ({
         meta: [
-            { title: "Ready Dresses — Garzeh Collection" },
+            { title: "Ghurza" },
             {
                 name: "description",
                 content: "Explore ivory linen, burgundy velvet, and olive Palestinian-inspired dresses with intricate Tatreez.",

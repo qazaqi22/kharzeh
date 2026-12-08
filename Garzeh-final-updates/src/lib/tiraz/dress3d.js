@@ -1,13 +1,6 @@
-import { normalizeDesign } from "./design";
+import { normalizeDesign, dressColors, resolveDressColor, resolveShawlColor } from "./design";
 
-export const DRESS_COLORS_HEX = {
-  ivory: "#ebe4d3",
-  burgundy: "#6b2232",
-  olive: "#5a683a",
-  black: "#211e1d",
-  rose: "#c4888b",
-  gold: "#b8964c",
-};
+export const DRESS_COLORS_HEX = { ...dressColors };
 
 export const EMBROIDERY_COLORS_HEX = {
   burgundy: "#7a1f32",
@@ -445,98 +438,62 @@ export function getOrnament3DPoints(value) {
 export function buildShawlData(value) {
   const design = normalizeDesign(value);
   if (!design.hasShawl) return null;
-
-  const isLong = design.shawlLength === "Long shawl";
-  const endY = isLong ? 0.5 : 0.96;
-  const style = design.shawlStyle;
-
-  const positions = [];
-  const uvs = [];
-  const indices = [];
-  const fringePositions = [];
-
-  const uSegs = 40;
-  const vSegs = 22;
-
-  for (let iv = 0; iv <= vSegs; iv++) {
-    const v = iv / vSegs; // width across shawl (0 = outer/hem edge, 1 = inner/neck edge)
-    for (let iu = 0; iu <= uSegs; iu++) {
-      const u = iu / uSegs; // length along shawl from left tail -> top/back -> right tail
-      let x = 0;
-      let y = 1.48;
-      let z = 0;
-
-      if (style === "Around shoulders") {
-        // u=0..0.33 left front drape, 0.33..0.67 back shoulders, 0.67..1 right front drape
-        const p = (u - 0.5) * 2; // -1 to +1
-        const backCurve = Math.exp(-Math.pow(p / 0.42, 2));
-        const sideSpread = 0.22 + v * 0.04;
-        x = Math.sin(p * Math.PI * 0.72) * sideSpread;
-        z = -0.135 * backCurve + (1 - backCurve) * (0.145 - v * 0.02);
-        const drop = (1 - backCurve) * (1.48 - endY);
-        const fold = Math.sin(v * Math.PI * 3) * 0.01 * (1 - backCurve);
-        y = 1.49 - drop - v * 0.08 * backCurve;
-        z += fold;
-      } else if (style === "Over one shoulder") {
-        // Draped from back-left up over left shoulder and diagonally across chest to right hip
-        const t = u; // 0 = back tail, 0.42 = left shoulder peak, 1 = front right tail
-        const peak = Math.exp(-Math.pow((t - 0.42) / 0.16, 2));
-        x = -0.17 + t * 0.38 + (v - 0.5) * 0.11;
-        y =
-          t < 0.42
-            ? endY + (1.51 - endY) * (t / 0.42)
-            : 1.51 - (1.51 - endY) * ((t - 0.42) / 0.58);
-        z = t < 0.42 ? -0.155 + peak * 0.16 : 0.165 - (1 - peak) * 0.015;
-        z += Math.sin(v * Math.PI * 2.5) * 0.012;
-        if (t > 0.3 && t < 0.55) {
-          y += 0.02 * peak;
-          z += (t - 0.42) * 0.45;
-        }
+  const long = design.shawlLength === "Long shawl";
+  const scale = getMeasurementScale(design.measurements);
+  const profile = getSilhouetteProfile(design, 0, scale);
+  const endY = long ? profile.hemY + 0.07 : 1.12;
+  const positions = [], uvs = [], indices = [], fringePositions = [], coinPositions = [];
+  const cols = 64, rows = 64;
+  for (let j = 0; j <= rows; j++) {
+    const v = j / rows;
+    for (let i = 0; i <= cols; i++) {
+      const u = i / cols;
+      // Open at the face (+Z), wrapping around the back (-Z).
+      const theta = Math.PI * (0.10 + 1.80 * u);
+      const angle = theta + Math.PI / 2;
+      let x, y, z;
+      if (v < 0.24) {
+        const t = v / 0.24;
+        const phi = 0.025 + t * Math.PI / 2;
+        x = 0.103 * Math.sin(phi) * Math.cos(angle);
+        z = 0.115 * Math.sin(phi) * Math.sin(angle);
+        y = 1.71 + 0.135 * Math.cos(phi);
       } else {
-        // Head shawl: arches smoothly over mannequin head (y ~ 1.85) and drapes down left & right shoulders
-        const p = (u - 0.5) * 2; // -1 to +1
-        const crown = Math.exp(-Math.pow(p / 0.34, 2));
-        const widthOffset = (v - 0.5) * 0.24;
-        x = Math.sin(p * Math.PI * 0.75) * (0.21 + (1 - crown) * 0.04);
-        y = endY + (1.84 - endY) * crown + v * 0.03 * (1 - crown);
-        z = -0.02 + widthOffset * (0.45 + 0.55 * crown) - crown * 0.02;
-        if (Math.abs(p) > 0.28) {
-          z += 0.04 * (1 - crown);
-        }
+        const t = (v - 0.24) / 0.76;
+        y = 1.71 + (endY - 1.71) * t;
+        const h = Math.max(0, Math.min(1, (y - profile.hemY) / (profile.topY - profile.hemY)));
+        const body = getSilhouetteProfile(design, h, scale);
+        const blend = Math.min(1, t / 0.24);
+        const smooth = blend * blend * (3 - 2 * blend);
+        const rx = 0.103 + (body.rx + 0.065 - 0.103) * smooth;
+        const rz = 0.115 + (body.rz + 0.065 - 0.115) * smooth;
+        const fold = Math.sin(u * Math.PI * 14) * 0.012 * smooth;
+        x = (rx + fold) * Math.cos(angle);
+        z = (rz + fold) * Math.sin(angle);
       }
-
       positions.push(x, y, z);
-      uvs.push(u, v);
-
-      // Record fringe attachment points near ends (u ~ 0 or u ~ 1)
-      if (design.shawlTrim === "Fringe" && (iu === 0 || iu === uSegs) && iv % 3 === 0) {
-        fringePositions.push({ x, y, z });
+      uvs.push(u, 1 - v);
+      if (design.shawlTrim === "Fringe" && j === rows && i % 3 === 0) fringePositions.push({ x, y, z });
+      if (design.shawlTrim === "Gold coin edge" && j === rows && i % 3 === 0) {
+        coinPositions.push({ x, y, z, angle });
       }
     }
   }
-
-  const stride = uSegs + 1;
-  for (let iv = 0; iv < vSegs; iv++) {
-    for (let iu = 0; iu < uSegs; iu++) {
-      const a = iv * stride + iu;
-      const b = a + 1;
-      const c = a + stride;
-      const d = c + 1;
-      indices.push(a, d, b);
-      indices.push(a, c, d);
+  for (let j = 0; j < rows; j++) {
+    for (let i = 0; i < cols; i++) {
+      const a = j * (cols + 1) + i;
+      const b = a + 1, c = a + cols + 1, d = c + 1;
+      indices.push(a, c, b, b, c, d);
     }
   }
-
-  return {
-    positions: new Float32Array(positions),
-    uvs: new Float32Array(uvs),
-    indices: new Uint16Array(indices),
-    fringePositions,
-  };
+  return { positions: new Float32Array(positions), uvs: new Float32Array(uvs), indices: new Uint16Array(indices), fringePositions, coinPositions };
 }
 
 // Draw a single Tatreez motif on a 2D canvas context centered at (cx, cy).
-export function drawTatreezMotifOnCanvas(ctx, pattern, cx, cy, size, color) {
+
+export function drawTatreezMotifOnCanvas(
+  ctx, pattern, cx, cy, size, color
+) {
   ctx.save();
   ctx.translate(cx, cy);
   ctx.strokeStyle = color;
@@ -544,10 +501,10 @@ export function drawTatreezMotifOnCanvas(ctx, pattern, cx, cy, size, color) {
   ctx.lineWidth = Math.max(1.5, size * 0.085);
   ctx.lineCap = "round";
   ctx.lineJoin = "round";
+
   const r = size * 0.44;
 
   if (pattern === "Cypress") {
-    // Stepped Palestinian cypress motif
     ctx.beginPath();
     ctx.moveTo(0, -r);
     ctx.lineTo(-r * 0.58, -r * 0.25);
@@ -570,6 +527,7 @@ export function drawTatreezMotifOnCanvas(ctx, pattern, cx, cy, size, color) {
     ctx.lineTo(0, r * 0.08);
     ctx.lineTo(r * 0.32, -r * 0.25);
     ctx.stroke();
+
   } else if (pattern === "Diamonds") {
     ctx.beginPath();
     ctx.moveTo(0, -r);
@@ -590,16 +548,80 @@ export function drawTatreezMotifOnCanvas(ctx, pattern, cx, cy, size, color) {
     ctx.beginPath();
     ctx.arc(0, 0, r * 0.12, 0, Math.PI * 2);
     ctx.fill();
+
+  } else if (
+    ["Roses", "Birds", "Palm trees",
+     "Wheat ears", "Comb", "Crescent"].includes(pattern)
+  ) {
+    const paths = {
+      Roses: [
+        "M20 4 25 11 33 7 33 15 39 20 33 25 33 33 25 29 20 36 15 29 7 33 7 25 1 20 7 15 7 7 15 11Z",
+        "M20 12 28 20 20 28 12 20Z",
+        "M23 20A3 3 0 1 0 17 20A3 3 0 1 0 23 20"
+      ],
+
+      Birds: [
+        "M3 10 13 18 20 12 28 12 31 5 36 9 39 12 33 15 30 25 22 31 12 27 3 32 8 22Z",
+        "M13 18 22 25 28 15M20 31v6m6-8v8",
+        "M34 10A1 1 0 1 0 32 10A1 1 0 1 0 34 10"
+      ],
+
+      "Palm trees": [
+        "M20 38V10M16 38l4-25 4 25",
+        "M20 10 13 3 4 7 1 14 11 10 20 15 29 10 39 14 36 7 27 3Z",
+        "M20 15 9 17 3 25 14 21 20 15 26 21 37 25 31 17Z"
+      ],
+
+      "Wheat ears": [
+        "M20 38V3",
+        "M20 13 12 5v9l8 7 8-7V5Z",
+        "M20 25 9 16v10l11 9 11-9V16Z",
+        "M20 3 16 8l4 5 4-5Z"
+      ],
+
+      Comb: [
+        "M4 6H36V14H4Z",
+        "M6 14v22M13 14v22M20 14v22M27 14v22M34 14v22",
+        "M8 10H32"
+      ],
+
+      Crescent: [
+        "M27 3A18 18 0 1 0 37 29 16 16 0 0 1 27 3Z"
+      ]
+    };
+
+    ctx.save();
+
+    const scale = (r * 2) / 40;
+
+    ctx.scale(scale, scale);
+    ctx.translate(-20, -20);
+    ctx.lineWidth = 1.6;
+
+    for (const path of paths[pattern]) {
+      ctx.stroke(new Path2D(path));
+    }
+
+    ctx.restore();
+
   } else {
-    // Eight-point star
+    // Original eight-point star
     for (let i = 0; i < 8; i++) {
       const a1 = (i * Math.PI) / 4;
       const a2 = a1 + Math.PI / 8;
+
       ctx.beginPath();
-      ctx.moveTo(Math.cos(a1) * r, Math.sin(a1) * r);
-      ctx.lineTo(Math.cos(a2) * r * 0.48, Math.sin(a2) * r * 0.48);
+      ctx.moveTo(
+        Math.cos(a1) * r,
+        Math.sin(a1) * r
+      );
+      ctx.lineTo(
+        Math.cos(a2) * r * 0.48,
+        Math.sin(a2) * r * 0.48
+      );
       ctx.stroke();
     }
+
     ctx.beginPath();
     ctx.moveTo(0, -r * 0.45);
     ctx.lineTo(r * 0.45, 0);
@@ -611,6 +633,7 @@ export function drawTatreezMotifOnCanvas(ctx, pattern, cx, cy, size, color) {
 
   ctx.restore();
 }
+
 
 // Create color & bump canvas textures for the dress body or sleeves (browser-only).
 export function createDressTextures(value, target = "body") {
@@ -628,8 +651,14 @@ export function createDressTextures(value, target = "body") {
   bumpCanvas.height = height;
   const bCtx = bumpCanvas.getContext("2d");
 
-  const baseHex = DRESS_COLORS_HEX[design.color] || DRESS_COLORS_HEX.ivory;
-  const threadHex = EMBROIDERY_COLORS_HEX[design.embroideryColor] || EMBROIDERY_COLORS_HEX.burgundy;
+
+  const baseHex = resolveDressColor(design.color);
+
+const threadHex =
+  /^#[0-9a-fA-F]{6}$/.test(design.embroideryColor)
+    ? design.embroideryColor
+    : EMBROIDERY_COLORS_HEX[design.embroideryColor] ||
+      resolveDressColor(design.embroideryColor);
 
   ctx.fillStyle = baseHex;
   ctx.fillRect(0, 0, width, height);
@@ -702,17 +731,39 @@ export function createDressTextures(value, target = "body") {
     }
 
     // 2. All over skirt panels (traditional Palestinian vertical thobe stripes + front panels)
-    if (design.placement === "All over") {
-      const yStart = height * 0.49;
-      const yEnd = height * 0.89;
-      const columns = [0.22, 0.36, 0.5, 0.64, 0.78];
-      for (const colU of columns) {
-        const cx = width * colU;
-        for (let y = yStart; y <= yEnd; y += gap) {
-          stamp(cx, y, motifSize * 0.92);
-        }
-      }
+    // Vertical embroidery panels
+if (design.placement === "Vertical panels") {
+  const yStart = height * 0.49;
+  const yEnd = height * 0.89;
+  const columns = [0.22, 0.36, 0.5, 0.64, 0.78];
+
+  for (const colU of columns) {
+    const cx = width * colU;
+
+    for (let y = yStart; y <= yEnd; y += gap) {
+      stamp(cx, y, motifSize * 0.92);
     }
+  }
+}
+
+// Dense all-over embroidery
+if (design.placement === "All over") {
+  const yStart = height * 0.46;
+  const yEnd = height * 0.90;
+
+  const spacingX = gap * 1.1;
+  const spacingY = gap * 0.95;
+
+  for (let y = yStart; y <= yEnd; y += spacingY) {
+    for (
+      let x = spacingX / 2;
+      x < width;
+      x += spacingX
+    ) {
+      stamp(x, y, motifSize * 0.95);
+    }
+  }
+}
 
     // 3. Hem border: v in [0.02, 0.08] -> canvas y in [0.92*H, 0.98*H]
     if (design.placement !== "Chest & cuffs") {
@@ -765,19 +816,26 @@ export function createShawlCanvas(value) {
   canvas.height = height;
   const ctx = canvas.getContext("2d");
 
-  const baseHex = DRESS_COLORS_HEX[design.shawlColor] || DRESS_COLORS_HEX.ivory;
-  const threadHex = EMBROIDERY_COLORS_HEX[design.embroideryColor] || EMBROIDERY_COLORS_HEX.burgundy;
+  const baseHex = resolveShawlColor(design);
+  const threadHex =
+  /^#[0-9a-fA-F]{6}$/.test(design.embroideryColor)
+    ? design.embroideryColor
+    : EMBROIDERY_COLORS_HEX[design.embroideryColor] ||
+      resolveDressColor(design.embroideryColor);
 
   ctx.fillStyle = baseHex;
   ctx.fillRect(0, 0, width, height);
 
   if (design.shawlTrim === "Tatreez edge") {
     ctx.strokeStyle = threadHex;
-    ctx.lineWidth = 3;
-    ctx.strokeRect(8, 8, width - 16, height - 16);
-    for (let x = 28; x < width - 20; x += 34) {
-      drawTatreezMotifOnCanvas(ctx, design.pattern, x, 24, 22, threadHex);
-      drawTatreezMotifOnCanvas(ctx, design.pattern, x, height - 24, 22, threadHex);
+    ctx.lineWidth = 5;
+    ctx.strokeRect(5, 5, width - 10, height - 10);
+    for (let x = 24; x < width - 20; x += 30) {
+      drawTatreezMotifOnCanvas(ctx, design.pattern, x, height - 13, 20, threadHex);
+    }
+    for (let y = 18; y < height - 25; y += 15) {
+      drawTatreezMotifOnCanvas(ctx, design.pattern, 13, y, 14, threadHex);
+      drawTatreezMotifOnCanvas(ctx, design.pattern, width - 13, y, 14, threadHex);
     }
   }
 

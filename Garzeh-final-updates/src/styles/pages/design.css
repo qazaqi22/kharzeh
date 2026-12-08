@@ -322,7 +322,9 @@
   font-size: 10px;
   color: var(--muted-foreground);
   letter-spacing: 0.4px;
-  margin-top: -6px;
+  margin-top: 16px;
+  margin-bottom: 12px;
+  text-align: center;
 }
 
 .turntable:active { cursor: grabbing; }
@@ -344,3 +346,159 @@
 .ai-photo figure { display: grid; gap: 8px; }
 
 .ai-photo img { width: 100%; max-width: 420px; aspect-ratio: 2 / 3; object-fit: cover; }
+/* Studio options panel */
+
+.studio-panel {
+  background: #FAF6EF;
+  border: 1px solid var(--border);
+  padding: 30px;
+  border-radius: 2px;
+  min-width: 0;
+  align-self: start;
+}
+
+@media (max-width: 768px) {
+  .studio-panel {
+    padding: 18px;
+  }
+}
+
+.custom-color-picker {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  margin-top: 22px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.custom-color-picker input[type="color"] {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.custom-color-picker input::-webkit-color-swatch-wrapper {
+  padding: 3px;
+}
+
+.custom-color-picker input::-webkit-color-swatch {
+  border: 1px solid var(--border);
+  border-radius: 50%;
+}
+
+.custom-color-picker span {
+  color: var(--primary);
+  font-size: 14px;
+}
+
+.custom-color-picker small {
+  margin-inline-start: auto;
+  color: var(--muted-foreground);
+  direction: ltr;
+}
+.dress-color-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 22px 10px;
+  margin-top: 25px;
+}
+
+.dress-color-grid .color-option {
+  text-align: center;
+  min-width: 0;
+}
+
+.dress-color-grid .color-swatch {
+  width: 45px;
+  height: 45px;
+  flex-shrink: 0;
+}
+
+.dress-color-grid .color-swatch:hover {
+  background: var(--swatch-color);
+  outline: 2px solid var(--primary);
+}
+
+@media (max-width: 900px) {
+  .studio-layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .studio-preview {
+    position: relative;
+    top: auto;
+    min-height: 460px;
+  }
+}
+
+@media (max-width: 700px) {
+  .studio-layout {
+    gap: 16px;
+    padding-bottom: 46px;
+  }
+
+  .studio-preview {
+    min-height: 390px;
+    padding: 42px 14px 18px;
+  }
+
+  .studio-preview > svg,
+  .turntable-dress > svg,
+  .turntable-fallback > svg,
+  .dress-3d-canvas {
+    height: min(104vw, 390px);
+  }
+
+  .preview-mode-bar {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .studio-panel {
+    padding: 20px;
+  }
+
+  .studio-panel h2 {
+    font-size: clamp(1.75rem, 8vw, 2rem);
+  }
+
+  .pattern-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .studio-navigation {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .custom-color-picker {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    padding: 14px;
+  }
+
+  .dress-color-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px 8px;
+  }
+}
+
+@media (max-width: 420px) {
+  .option-grid,
+  .measurement-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-toggle-row > * {
+    width: 100%;
+  }
+}

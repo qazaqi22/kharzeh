@@ -5,7 +5,7 @@ export const Route = createFileRoute("/design")({
     validateSearch: (search) => typeof search["inspired"] === "string" ? { inspired: search["inspired"] } : {},
     head: () => ({
         meta: [
-            { title: "Design Your Dress — Garzeh Studio" },
+            { title: "Ghurza" },
             {
                 name: "description",
                 content: "Create your own Palestinian-inspired dress. Choose silhouette, fabric, colors, Tatreez, and measurements with a live preview.",

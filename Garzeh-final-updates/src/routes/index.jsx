@@ -3,7 +3,7 @@ import { HomePage } from "@/components/tiraz/Editorial";
 export const Route = createFileRoute("/")({
     head: () => ({
         meta: [
-            { title: "Garzeh — Every Stitch Tells a Story" },
+            { title: "Ghurza" },
             {
                 name: "description",
                 content: "Discover Palestinian-inspired couture, timeless Tatreez dresses, and your own bespoke design at Garzeh.",

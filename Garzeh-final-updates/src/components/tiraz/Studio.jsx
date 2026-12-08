@@ -13,6 +13,9 @@ import {
   silhouettes,
   fabrics,
   colors,
+  dressColors,
+  isCustomColor,
+  resolveDressColor,
   patterns,
   measurements,
   validateMeasurements,
@@ -44,12 +47,33 @@ const arabic = {
   black: "أسود",
   rose: "وردي",
   gold: "ذهبي",
+  white: "أبيض",
+beige: "بيج",
+gray: "رمادي",
+"light-pink": "وردي فاتح",
+red: "أحمر",
+terracotta: "طوبي",
+"light-green": "أخضر فاتح",
+emerald: "زمردي",
+"sky-blue": "سماوي",
+navy: "كحلي",
+orange: "برتقالي",
+brown: "بني",
+lilac: "ليلكي",
+purple: "بنفسجي",
   Cypress: "السرو",
   "Eight-point star": "النجمة الثمانية",
   Diamonds: "المعينات",
+  Roses: "الورد",
+Birds: "الطيور",
+"Palm trees": "النخيل",
+"Wheat ears": "سنابل القمح",
+Comb: "المشط",
+Crescent: "الهلال",
   "Chest & cuffs": "الصدر والأساور",
   "Hem & sleeves": "الحاشية والأكمام",
   "All over": "كامل الفستان",
+  "Vertical panels": "تطريز طولي",
   Height: "الطول",
   "Shoulder width": "عرض الكتفين",
   Bust: "الصدر",
@@ -84,6 +108,7 @@ const guidance = {
 };
 export function StudioPage({ inspired }) {
   const { t } = useLanguage();
+  const isArabic = t("en", "ar") === "ar";
   const label = (v) => t(v, arabic[v] || v);
   const [design, setDesign] = useState({ ...initialDesign, measurements: {} });
   const [step, setStep] = useState(0);
@@ -262,14 +287,61 @@ export function StudioPage({ inspired }) {
               ))}
             </div>
           )}
-          {step === 2 && (
-            <ColorOptions
-              colors={colors}
-              selected={design.color}
-              onSelect={(c) => update("color", c)}
-              label={label}
-            />
-          )}
+          
+{step === 2 && (
+  <div className="dress-color-section">
+    <div className="dress-color-grid">
+      {Object.entries(dressColors).map(([name, hex]) => (
+        <div key={name} className="color-option">
+          <Button
+            variant="ghost"
+            className={`color-swatch ${
+              design.color === name ? "selected" : ""
+            }`}
+            style={{ "--swatch-color": hex }}
+            aria-label={label(name)}
+            aria-pressed={design.color === name}
+            onClick={() => update("color", name)}
+          />
+          <span>{label(name)}</span>
+        </div>
+      ))}
+    </div>
+
+    <details className="custom-color-details">
+      <summary>
+        {t(
+          "Have another color in mind?",
+          "لون آخر في بالكِ؟"
+        )}
+      </summary>
+
+      <label className="custom-color-picker">
+        <input
+          type="color"
+          value={resolveDressColor(design.color)}
+          onChange={(e) =>
+            update("color", e.target.value)
+          }
+        />
+        <span>
+          {t("Custom color", "لون مخصص")}
+        </span>
+        <small>
+          {resolveDressColor(design.color).toUpperCase()}
+        </small>
+      </label>
+
+      <p className="custom-color-note">
+        {t(
+          "Custom color availability must be confirmed by the designer before production.",
+          "يخضع توفر اللون المخصص لتأكيد المصممة قبل التنفيذ."
+        )}
+      </p>
+    </details>
+  </div>
+)}
+
           {step === 3 && (
             <div className="studio-fields">
               <label>{t("Tatreez motif", "زخرفة التطريز")}</label>
@@ -294,7 +366,7 @@ export function StudioPage({ inspired }) {
                   value={design.placement}
                   onChange={(e) => update("placement", e.target.value)}
                 >
-                  {["Chest & cuffs", "Hem & sleeves", "All over"].map((p) => (
+                  {["Chest & cuffs", "Hem & sleeves", "Vertical panels", "All over"].map((p) => (
                     <option key={p} value={p}>
                       {label(p)}
                     </option>
@@ -302,12 +374,74 @@ export function StudioPage({ inspired }) {
                 </select>
               </label>
               <label>{t("Embroidery color", "لون التطريز")}</label>
-              <ColorOptions
-                colors={["burgundy", "gold", "ivory", "olive", "black"]}
-                selected={design.embroideryColor}
-                onSelect={(c) => update("embroideryColor", c)}
-                label={label}
-              />
+             
+<div className="dress-color-grid">
+  {[
+    "black",
+    "red",
+    "burgundy",
+    "gold",
+    "navy",
+    "olive",
+    "orange",
+    "purple",
+    "rose",
+    "ivory",
+  ].map((name) => (
+    <div key={name} className="color-option">
+      <Button
+        variant="ghost"
+        className={`color-swatch ${
+          design.embroideryColor === name ? "selected" : ""
+        }`}
+        style={{ "--swatch-color": dressColors[name] }}
+        aria-label={label(name)}
+        aria-pressed={design.embroideryColor === name}
+        onClick={() => update("embroideryColor", name)}
+      />
+      <span>{label(name)}</span>
+    </div>
+  ))}
+</div>
+
+<details className="custom-color-details">
+  <summary>
+    {t(
+      "Have another embroidery color in mind?",
+      "لون تطريز آخر في بالكِ؟"
+    )}
+  </summary>
+
+  <label className="custom-color-picker">
+    <input
+      type="color"
+      value={resolveDressColor(design.embroideryColor)}
+      onChange={(e) =>
+        update("embroideryColor", e.target.value)
+      }
+      aria-label={t(
+        "Custom embroidery color",
+        "لون تطريز مخصص"
+      )}
+    />
+
+    <span>
+      {t("Custom color", "لون مخصص")}
+    </span>
+
+    <small>
+      {resolveDressColor(design.embroideryColor).toUpperCase()}
+    </small>
+  </label>
+
+  <p className="custom-color-note">
+    {t(
+      "Custom thread color is subject to designer confirmation.",
+      "يخضع توفر لون خيط التطريز لتأكيد المصممة."
+    )}
+  </p>
+</details>
+
               <label>
                 {t("Embroidery density", "كثافة التطريز")} — {design.density}%
                 <input
@@ -381,14 +515,14 @@ export function StudioPage({ inspired }) {
           )}
           <div className="studio-navigation">
             <Button variant="ghost" disabled={step === 0} onClick={() => navigate(step - 1)}>
-              <ArrowLeft />
+            {isArabic ? <ArrowRight /> : <ArrowLeft />}
               {t("Back", "السابق")}
             </Button>
             <span className="text-xs muted self-center">{step + 1} / {steps.length}</span>
             {step < steps.length - 1 ? (
               <Button variant="atelier" onClick={() => navigate(step + 1)}>
                 {t("Continue", "متابعة")}
-                <ArrowRight />
+                {isArabic ? <ArrowLeft /> : <ArrowRight />}
               </Button>
             ) : (
               <Button variant="ghost" onClick={() => navigate(0)}>

@@ -27,7 +27,7 @@ export const Route = createRootRouteWithContext()({
         meta: [
             { charSet: "utf-8" },
             { name: "viewport", content: "width=device-width, initial-scale=1" },
-            { title: "Garzeh — Palestinian Couture" },
+            { title: "Ghurza" },
             {
                 name: "description",
                 content: "Palestinian heritage, reimagined through bespoke dresses and timeless Tatreez.",
@@ -50,7 +50,7 @@ export const Route = createRootRouteWithContext()({
                 rel: "stylesheet",
                 href: appCss,
             },
-            { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+            { rel: "icon", href: "/garzeh-mark.svg", type: "image/svg+xml" },
         ],
     }),
     shellComponent: RootShell,

@@ -330,3 +330,163 @@
   font-size: 60px;
   line-height: 1.35;
 }
+
+.section-top .section-heading {
+  font-size: 36px;
+  line-height: 1.4;
+}
+
+@media (max-width: 768px) {
+  .section-top .section-heading {
+    font-size: 26px;
+  }
+}
+/* Garzeh burgundy hero triangles */
+.hero .triangle {
+  background: #C5AD91;
+  opacity: 0.25;
+}
+
+.hero .triangle-two {
+  background: #C5AD91;
+  opacity: 0.20;
+}
+
+.hero .triangle-three {
+  opacity: 0.22;
+}
+
+.hero .triangle::after {
+  display: none;
+}
+/* Smaller and faster hero triangles */
+
+.hero .triangle {
+  animation-duration: 3s;
+  scale: 0.65;
+}
+/* Mirror hero triangles in Arabic */
+
+[dir="rtl"] .hero .triangle-one {
+  left: auto;
+  right: 7%;
+}
+
+[dir="rtl"] .hero .triangle-three {
+  left: auto;
+  right: -140px;
+}
+
+@media (max-width: 900px) {
+  .hero h1 {
+    font-size: clamp(3.5rem, 7.5vw, 4.5rem);
+  }
+
+  .story-band {
+    gap: 40px;
+  }
+}
+
+@media (max-width: 700px) {
+  .hero {
+    height: auto;
+    min-height: 620px;
+  }
+
+  .hero-content {
+    min-height: 620px;
+    padding-block: 54px 78px;
+    justify-content: center;
+  }
+
+  .hero h1 {
+    max-width: 100%;
+    font-size: clamp(3.15rem, 14.5vw, 4rem);
+    line-height: 0.98;
+  }
+
+  [dir="rtl"] .hero h1 {
+    font-size: clamp(2.35rem, 10.5vw, 3.1rem);
+    line-height: 1.25;
+  }
+
+  .hero-description {
+    max-width: 31rem;
+    font-size: 12px;
+  }
+
+  .hero-buttons {
+    width: min(100%, 330px);
+  }
+
+  .hero-buttons a {
+    width: 100%;
+  }
+
+  .hero-index {
+    position: static;
+    margin-top: 20px;
+  }
+
+  .heritage-motif {
+    width: 130px;
+    inset-inline-start: auto;
+    inset-inline-end: -35px;
+  }
+
+  .process-grid,
+  .story-band {
+    grid-template-columns: 1fr;
+  }
+
+  .process-grid {
+    gap: 30px;
+    margin-top: 30px;
+  }
+
+  .story-band {
+    gap: 30px;
+  }
+
+  .story-image {
+    height: min(112vw, 430px);
+  }
+
+  .story-copy h2 {
+    font-size: clamp(2.35rem, 10.5vw, 3rem);
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .gallery-grid img,
+  .gallery-grid img:nth-child(2) {
+    height: 200px;
+    margin-top: 0;
+  }
+
+  .gallery-grid img:last-child {
+    grid-column: 1 / -1;
+    height: 230px;
+  }
+
+  .cta-band {
+    padding: 52px 22px;
+  }
+
+  .cta-band h2 {
+    font-size: clamp(2.1rem, 9vw, 2.5rem);
+  }
+}
+
+@media (max-width: 380px) {
+  .hero-content {
+    padding-block: 42px 66px;
+  }
+
+  .hero h1 {
+    font-size: 3rem;
+  }
+}
