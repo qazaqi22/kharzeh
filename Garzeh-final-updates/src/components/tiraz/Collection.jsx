@@ -1,12 +1,41 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useLanguage } from "./Shell";
 import { ProductGrid } from "./Products";
-import { products } from "@/lib/tiraz/products";
 import "@/styles/pages/collection.css";
 
 export function CollectionPage() {
   const { t } = useLanguage();
+
   const [sort, setSort] = useState("featured");
+  const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+
+  useEffect(() => {
+    async function fetchProducts() {
+      try {
+        const response = await fetch(
+          "http://localhost:5000/api/products"
+        );
+
+        if (!response.ok) {
+          throw new Error("Failed to fetch products");
+        }
+
+        const data = await response.json();
+        setProducts(data);
+
+      } catch (err) {
+        console.error(err);
+        setError(true);
+
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    fetchProducts();
+  }, []);
 
   let list = [...products];
 
@@ -67,7 +96,20 @@ export function CollectionPage() {
           </label>
         </div>
 
-        <ProductGrid products={list} />
+        {loading ? (
+          <p className="muted">
+            {t("Loading dresses...", "جاري تحميل الأثواب...")}
+          </p>
+        ) : error ? (
+          <p className="muted">
+            {t(
+              "Unable to load dresses. Please try again.",
+              "تعذر تحميل الأثواب، يرجى المحاولة مرة أخرى."
+            )}
+          </p>
+        ) : (
+          <ProductGrid products={list} />
+        )}
 
         <p className="text-xs muted mt-6">
           {t(

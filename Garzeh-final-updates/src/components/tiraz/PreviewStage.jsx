@@ -82,7 +82,7 @@ export function PreviewStage({ design, angle, setAngle, t }) {
       </div>
 
       {mode === "3d" ? (
-        <div className="turntable turntable-3d">
+        <div className="turntable turntable-3d" id="dress-preview-3d">
           <DressPreview3D
             design={design}
             angle={angle}
@@ -97,13 +97,14 @@ export function PreviewStage({ design, angle, setAngle, t }) {
         </div>
       ) : (
         <div
-          className="turntable"
-          onPointerDown={onDown}
-          onPointerMove={onMove}
-          onPointerUp={end}
-          onPointerCancel={end}
-          title={t("Drag to turn the dress", "اسحبي لتدوير الثوب")}
-        >
+        id="dress-preview-2d"
+  className="turntable"
+  onPointerDown={onDown}
+  onPointerMove={onMove}
+  onPointerUp={end}
+  onPointerCancel={end}
+  title={t("Drag to turn the dress", "اسحبي لتدوير الثوب")}
+>
           <div
             className="turntable-dress"
             style={{
