@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import { Link } from "@tanstack/react-router";
 import {
   ArrowUpRight,
@@ -11,7 +12,6 @@ import {
 
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "./Shell";
-import { products } from "@/lib/tiraz/products";
 import { ProductGrid } from "./Products";
 import { Motif } from "./DressPreview";
 
@@ -21,6 +21,36 @@ import "@/styles/pages/home.css";
 
 export function HomePage() {
   const { t } = useLanguage();
+
+  const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+
+  useEffect(() => {
+    async function fetchProducts() {
+      try {
+        const response = await fetch(
+          "http://localhost:5000/api/products"
+        );
+
+        if (!response.ok) {
+          throw new Error("Failed to fetch products");
+        }
+
+        const data = await response.json();
+        setProducts(data);
+
+      } catch (err) {
+        console.error(err);
+        setError(true);
+
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    fetchProducts();
+  }, []);
 
   return (
     <>
@@ -140,7 +170,20 @@ export function HomePage() {
           </Link>
         </div>
 
-        <ProductGrid products={products} />
+        {loading ? (
+  <p className="muted">
+    {t("Loading dresses...", "جاري تحميل الأثواب...")}
+  </p>
+) : error ? (
+  <p className="muted">
+    {t(
+      "Unable to load dresses.",
+      "تعذر تحميل الأثواب."
+    )}
+  </p>
+) : (
+  <ProductGrid products={products} />
+)}
       </section>
 
       <Process />

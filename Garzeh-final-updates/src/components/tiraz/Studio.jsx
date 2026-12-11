@@ -7,6 +7,7 @@ import { PreviewStage } from "./PreviewStage";
 import { AiPhoto } from "./AiPhoto";
 import { viewForAngle } from "@/lib/tiraz/rotation";
 import { ShapeDetails, AccessoryDetails } from "./DressDetails";
+import { toPng } from "html-to-image";
 import {
   initialDesign,
   designSteps,
@@ -22,7 +23,7 @@ import {
   saveDesign,
   loadDesign,
 } from "@/lib/tiraz/design";
-import { products } from "@/lib/tiraz/products";
+
 import "@/styles/pages/design.css";
 const arabic = {
   Silhouette: "القصة",
@@ -119,13 +120,53 @@ export function StudioPage({ inspired }) {
   const errorRef = useRef(null);
   const [focusedMeasurement, setFocusedMeasurement] = useState("Height");
   useEffect(() => {
-    const p = products.find((p) => p.id === inspired);
-    if (p) {
-      setDesign({ ...initialDesign, color: p.color, fabric: p.fabric, measurements: {} });
-    } else {
-      const saved = loadDesign(localStorage);
-      if (saved) setDesign(saved);
+    let active = true;
+  
+    async function initializeDesign() {
+      if (inspired) {
+        try {
+          const response = await fetch(
+            "http://localhost:5000/api/products"
+          );
+  
+          if (!response.ok) {
+            throw new Error("Failed to fetch products");
+          }
+  
+          const products = await response.json();
+  
+          const p = products.find(
+            (p) => p.id === inspired
+          );
+  
+          if (!active) return;
+  
+          if (p) {
+            setDesign({
+              ...initialDesign,
+              color: p.color,
+              fabric: p.fabric,
+              measurements: {},
+            });
+            return;
+          }
+        } catch (err) {
+          console.error(err);
+        }
+      }
+  
+      if (active) {
+        const saved = loadDesign(localStorage);
+  
+        if (saved) setDesign(saved);
+      }
     }
+  
+    initializeDesign();
+  
+    return () => {
+      active = false;
+    };
   }, [inspired]);
   const update = (key, value) => {
     setDesign((d) => ({ ...d, [key]: value }));
@@ -183,16 +224,50 @@ export function StudioPage({ inspired }) {
       );
     }
   }
-  function download() {
+  async function download() {
     if (!readyToSave()) return;
-    const content = { brand: "Garzeh", ...design };
-    const blob = new Blob([JSON.stringify(content, null, 2)], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "my-garzeh-design.json";
-    a.click();
-    URL.revokeObjectURL(url);
+  
+    setMessage("");
+  
+    try {
+      const preview3D = document.getElementById("dress-preview-3d");
+      const preview2D = document.getElementById("dress-preview-2d");
+  
+      const preview = preview3D || preview2D;
+  
+      if (!preview) {
+        throw new Error("Preview not found");
+      }
+  
+      const dataUrl = await toPng(preview, {
+        pixelRatio: 2,
+        backgroundColor: "#ffffff",
+        filter: (node) =>
+          !node.classList?.contains("preview-3d-hint"),
+      });
+  
+      const a = document.createElement("a");
+      a.href = dataUrl;
+      a.download = "my-garzeh-design.png";
+      a.click();
+  
+      setMessage(
+        t(
+          "Your design image has been downloaded.",
+          "تم تنزيل صورة تصميمكِ بنجاح."
+        )
+      );
+  
+    } catch (err) {
+      console.error(err);
+  
+      setError(
+        t(
+          "Failed to download the design image.",
+          "تعذر تنزيل صورة التصميم."
+        )
+      );
+    }
   }
   return (
     <>
