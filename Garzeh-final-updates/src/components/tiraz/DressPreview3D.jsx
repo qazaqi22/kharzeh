@@ -506,7 +506,7 @@ export function DressPreview3D({
       role="img"
       aria-label={t(
         `Interactive 3D preview of ${design.color} ${design.fabric} ${design.silhouette}`,
-        `معاينة ثلاثية الأبعاد لفستان ${design.silhouette} باللون ${design.color}`,
+        `معاينة ثلاثية الأبعاد لثوب ${design.silhouette} باللون ${design.color}`,
       )}
       title={t("Drag to rotate 360°, scroll to zoom", "اسحبي للتدوير ٣٦٠°، مرري للتقريب")}
     />

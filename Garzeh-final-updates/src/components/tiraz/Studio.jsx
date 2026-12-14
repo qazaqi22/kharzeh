@@ -73,7 +73,7 @@ Comb: "المشط",
 Crescent: "الهلال",
   "Chest & cuffs": "الصدر والأساور",
   "Hem & sleeves": "الحاشية والأكمام",
-  "All over": "كامل الفستان",
+  "All over": "كامل الثوب",
   "Vertical panels": "تطريز طولي",
   Height: "الطول",
   "Shoulder width": "عرض الكتفين",
@@ -81,7 +81,7 @@ Crescent: "الهلال",
   Waist: "الخصر",
   Hip: "الأرداف",
   "Sleeve length": "طول الكم",
-  "Dress length": "طول الفستان",
+  "Dress length": "طول الثوب",
 };
 const guidance = {
   Height: [
@@ -115,6 +115,7 @@ export function StudioPage({ inspired }) {
   const [step, setStep] = useState(0);
   const [angle, setAngle] = useState(0);
   const [message, setMessage] = useState("");
+const [hasSavedDesign, setHasSavedDesign] = useState(false);
   const [error, setError] = useState("");
   const headingRef = useRef(null);
   const errorRef = useRef(null);
@@ -123,6 +124,8 @@ export function StudioPage({ inspired }) {
     let active = true;
   
     async function initializeDesign() {
+      const saved = loadDesign(localStorage);
+       setHasSavedDesign(Boolean(saved));
       if (inspired) {
         try {
           const response = await fetch(
@@ -209,6 +212,7 @@ export function StudioPage({ inspired }) {
     if (!readyToSave()) return;
     try {
       saveDesign(localStorage, design);
+      setHasSavedDesign(true);
       setMessage(
         t(
           "Your design is saved on this device. Come back anytime to refine it, or download a copy for your atelier visit.",
@@ -223,6 +227,21 @@ export function StudioPage({ inspired }) {
         ),
       );
     }
+  }
+  function continueSavedDesign() {
+    const saved = loadDesign(localStorage);
+  
+    if (saved) {
+      setDesign(saved);
+      setAngle(0);
+      navigate(0);
+    }
+  }
+  
+  function startNewDesign() {
+    setDesign({ ...initialDesign, measurements: {} });
+    setAngle(0);
+    navigate(0);
   }
   async function download() {
     if (!readyToSave()) return;
@@ -273,7 +292,7 @@ export function StudioPage({ inspired }) {
     <>
       <div className="page-intro">
         <p className="eyebrow">{t("The Garzeh design studio", "استوديو تصميم غرزة")}</p>
-        <h1>{t("A dress as unique as you.", "فستان فريد مثلكِ.")}</h1>
+        <h1>{t("A dress as unique as you.", "ثوب فريد مثلكِ.")}</h1>
         <p>
           {t(
             "Choose your silhouette, find your colors, and weave your own story.",
@@ -281,6 +300,17 @@ export function StudioPage({ inspired }) {
           )}
         </p>
       </div>
+      <div className="container review-actions">
+  {hasSavedDesign && (
+    <Button variant="atelier" onClick={continueSavedDesign}>
+      {t("Continue Saved Design", "متابعة التصميم المحفوظ")}
+    </Button>
+  )}
+
+  <Button variant="ghost" onClick={startNewDesign}>
+    {t("Start New Design", "بدء تصميم جديد")}
+  </Button>
+</div>
       <div className="container studio-layout">
         <div className="studio-preview">
           <span className="preview-label">{t("YOUR LIVE DESIGN", "تصميمكِ المباشر")}</span>
@@ -561,7 +591,7 @@ export function StudioPage({ inspired }) {
                 <p className="mt-2">
                   {t(
                     "Keep the tape level and comfortable. Your atelier will confirm measurements before making your dress.",
-                    "أبقي الشريط مستوياً ومريحاً. يتأكد الأتيليه من المقاسات قبل تنفيذ الفستان.",
+                    "أبقي الشريط مستوياً ومريحاً. يتأكد الأتيليه من المقاسات قبل تنفيذ الثوب.",
                   )}
                 </p>
               </div>
@@ -596,7 +626,7 @@ export function StudioPage({ inspired }) {
             <span className="text-xs muted self-center">{step + 1} / {steps.length}</span>
             {step < steps.length - 1 ? (
               <Button variant="atelier" onClick={() => navigate(step + 1)}>
-                {t("Continue", "متابعة")}
+               {t("Next", "التالي")}
                 {isArabic ? <ArrowLeft /> : <ArrowRight />}
               </Button>
             ) : (

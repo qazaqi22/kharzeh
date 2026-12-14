@@ -65,7 +65,7 @@ export function Shell({ children }) {
 
   const nav = [
     ["/", t("Home", "الرئيسية")],
-    ["/ready-dresses", t("Ready Dresses", "فساتين جاهزة")],
+    ["/ready-dresses", t("Ready Dresses", "أثواب جاهزة")],
     ["/design", t("Design Your Dress", "صمّمي ثوبكِ")],
     ["/our-story", t("Our Story", "حكايتنا")],
   ];
