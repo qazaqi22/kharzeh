@@ -247,7 +247,9 @@ export function Process() {
 
               <p>{t(desc, descAr)}</p>
 
-              <Icon strokeWidth={1} />
+              <div className="process-icon" aria-hidden="true">
+                <Icon strokeWidth={1.25} />
+              </div>
             </div>
           ))}
         </div>

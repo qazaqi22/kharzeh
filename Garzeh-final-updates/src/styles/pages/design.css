@@ -89,9 +89,21 @@
   background: var(--accent);
 }
 
-.option-button svg {
-  height: 25px;
-  width: 25px;
+.option-button > svg {
+  height: 34px;
+  width: 30px;
+  min-width: 30px;
+  flex: 0 0 30px;
+  color: var(--primary);
+  overflow: visible;
+}
+
+.option-button .silhouette-option-icon {
+  height: 48px;
+  width: 44px;
+  min-width: 44px;
+  flex: 0 0 44px;
+  overflow: visible;
 }
 
 .color-options {
