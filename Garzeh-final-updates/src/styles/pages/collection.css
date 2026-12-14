@@ -1,0 +1,22 @@
+.collection-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-block: 1px solid var(--border);
+  padding: 15px 0;
+  margin-bottom: 30px;
+}
+
+.collection-toolbar select {
+  border: 0;
+  background: transparent;
+  color: var(--primary);
+  max-width: 180px;
+}
+
+.product-origin {
+  margin-top: 7px;
+  color: var(--muted-foreground, #81796d);
+  font-size: 10px;
+  letter-spacing: .02em;
+}

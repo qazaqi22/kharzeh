@@ -1,0 +1,1 @@
+Image assets for Garzeh. The original Lovable export stores image references as JSON descriptors in src/assets/*.asset.json; those URLs are retained to preserve the original images. Place any new local images in this folder and reference them from the relevant page/component.

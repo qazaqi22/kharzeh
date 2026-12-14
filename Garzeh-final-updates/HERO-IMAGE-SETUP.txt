@@ -1,0 +1,19 @@
+GARZEH — HERO IMAGE SETUP
+
+The hero image is referenced from the public folder root:
+  public/hero.png
+
+In this project, place your hero image at:
+  public/hero.png
+
+The code in:
+  src/components/tiraz/Editorial.jsx
+
+uses:
+  src="/hero.png"
+
+Do not import public/hero.png from JavaScript/JSX. Vite serves files in public from the site root.
+
+The archive includes the corrected source and the 17 heritage collection images.
+The actual hero.png file was not present in the project ZIP supplied for this update,
+so copy your existing hero.png into the public folder after extracting this archive.

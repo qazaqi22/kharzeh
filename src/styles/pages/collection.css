@@ -1,0 +1,106 @@
+.page-intro {
+  text-align: center;
+  padding: 62px 24px 40px;
+}
+
+.page-intro h1 {
+  font-size: 57px;
+  margin: 12px 0;
+}
+
+.page-intro p {
+  color: var(--muted-foreground);
+  max-width: 530px;
+  margin: auto;
+  font-size: 13px;
+}
+
+.collection-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-block: 1px solid var(--border);
+  padding: 15px 0;
+  margin-bottom: 30px;
+}
+
+.collection-toolbar select {
+  border: 0;
+  background: transparent;
+  color: var(--primary);
+  max-width: 180px;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: var(--modal-overlay);
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.detail-modal {
+  background: var(--background);
+  max-width: 850px;
+  width: 100%;
+  max-height: min(90dvh, calc(100dvh - 48px));
+  overscroll-behavior: contain;
+  overflow: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  position: relative;
+  box-shadow: var(--shadow-elegant);
+}
+
+.detail-media {
+  position: relative;
+  background: var(--secondary);
+  min-height: 360px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.detail-media > img {
+  width: 100%;
+  height: 100%;
+  max-height: 650px;
+  object-fit: cover;
+}
+
+.detail-media .dress-3d-canvas {
+  width: 100%;
+  height: 100%;
+  min-height: 460px;
+}
+
+.detail-view-toggle {
+  position: absolute;
+  bottom: 14px;
+  inset-inline-start: 14px;
+  z-index: 2;
+  backdrop-filter: blur(6px);
+}
+
+.detail-copy {
+  padding: 40px 30px;
+}
+
+.detail-copy h2 {
+  font-size: 37px;
+  margin: 20px 0 12px;
+}
+
+.detail-copy p {
+  margin: 20px 0;
+  font-size: 12px;
+}
+
+.close-modal {
+  position: absolute;
+  top: 10px;
+  inset-inline-end: 10px;
+}
