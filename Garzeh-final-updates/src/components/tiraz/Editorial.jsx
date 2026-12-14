@@ -337,7 +337,7 @@ export function CallToAction() {
       <h2>
         {t(
           "Your story deserves its own dress.",
-          "حكايتكِ تستحق فستاناً خاصاً."
+          "حكايتكِ تستحق ثوباً خاصاً."
         )}
       </h2>
 

@@ -1,3 +1,4 @@
+const fs = require('fs');
 const mysql = require('mysql2/promise');
 require('dotenv').config();
 
@@ -11,7 +12,12 @@ const connection = mysql.createPool({
     connectionLimit: 10,
     queueLimit: 0,
     enableKeepAlive: true,
-    ssl: undefined
+    ssl: process.env.DB_SSL_CA
+    ? {
+        ca: fs.readFileSync(process.env.DB_SSL_CA),
+        rejectUnauthorized: true
+      }
+    : undefined
 });
 
 connection.getConnection()

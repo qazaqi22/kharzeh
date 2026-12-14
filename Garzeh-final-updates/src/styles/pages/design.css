@@ -502,3 +502,14 @@
     width: 100%;
   }
 }
+@media (min-width: 1024px) {
+  .studio-layout {
+    align-items: start;
+  }
+
+  .studio-preview {
+    position: sticky;
+    top: 100px;
+    align-self: start;
+  }
+}
