@@ -223,9 +223,21 @@
   margin: 12px auto;
 }
 
-.process-item svg {
+.process-icon {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 18px auto 0;
+  text-align: center;
+}
+
+.process-icon svg {
+  display: block;
+  flex: 0 0 auto;
   width: 29px;
   height: 29px;
+  margin: 0 auto;
   color: var(--primary);
 }
 

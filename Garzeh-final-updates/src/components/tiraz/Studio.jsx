@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, ArrowLeft, Check, Save, Shirt, Download } from "lucide-react";
+import { ArrowRight, ArrowLeft, Check, Save, Download } from "lucide-react";
+import { SilhouetteIcon } from "./SilhouetteIcon";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "./Shell";
 import { Motif } from "./DressPreview";
@@ -366,7 +367,7 @@ const [hasSavedDesign, setHasSavedDesign] = useState(false);
                     aria-pressed={design.silhouette === s}
                     onClick={() => update("silhouette", s)}
                   >
-                    <Shirt strokeWidth={1} />
+                    <SilhouetteIcon silhouette={s} className="silhouette-option-icon" />
                     {label(s)}
                     {design.silhouette === s && <Check size={13} />}
                   </Button>
