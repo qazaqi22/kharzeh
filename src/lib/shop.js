@@ -1,0 +1,5 @@
+export const API = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+export async function shop(path,method='GET',body){const r=await fetch(`${API}/shop${path}`,{method,credentials:'include',headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined});const data=await r.json();if(!r.ok)throw Error(data.message||'Request failed');return data;}
+export function addToCart(p,quantity=1,{redirect=true}={}){quantity=Math.max(1,Math.min(99,Math.floor(Number(quantity)||1)));const cart=JSON.parse(localStorage.getItem('gharzeh-cart')||'[]');const item=cart.find(x=>String(x.id)===String(p.id));const details={name:p.name,ar:p.ar,image:p.image,fabric:p.fabric,color:p.color,category:p.category,price:p.price};if(item)Object.assign(item,details,{quantity:Math.min(99,Number(item.quantity)+quantity)});else cart.push({id:p.id,...details,quantity});localStorage.setItem('gharzeh-cart',JSON.stringify(cart));if(redirect)window.location.href='/cart';}
+
+export function imageUrl(path){return typeof path==='string' && path.startsWith('/uploads/') ? API.replace(/\/api\/?$/,'')+path : path;}

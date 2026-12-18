@@ -1,0 +1,933 @@
+/* ===================================
+   ARYAM NAVBAR
+=================================== */
+
+.garzeh-shell {
+    --aryam-wine: #781f34;
+    --aryam-dark-wine: #591426;
+    --aryam-cream: #faf5ed;
+    --aryam-text: #382920;
+    --aryam-nav-height: 94px;
+  }
+  
+  .aryam-navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    z-index: 1000;
+  
+    background: linear-gradient(
+      to bottom,
+      rgba(250, 239, 226, 0.8),
+      rgba(250, 239, 226, 0.25)
+    );
+  
+    transition:
+      background-color 0.3s ease,
+      box-shadow 0.3s ease,
+      backdrop-filter 0.3s ease;
+  }
+  
+  /* SCROLL EFFECT */
+  
+  .aryam-navbar-scrolled {
+    background: rgba(250, 245, 237, 0.94);
+  
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  
+    box-shadow: 0 4px 24px rgba(75, 35, 22, 0.07);
+  }
+  
+  /* INNER LAYOUT */
+  
+  .aryam-navbar-inner {
+    width: 84%;
+    max-width: 1500px;
+  
+    height: var(--aryam-nav-height);
+  
+    margin-inline: auto;
+  
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  
+    gap: 30px;
+  
+    border-bottom: 1px solid rgba(115, 61, 38, 0.3);
+  
+    transition: height 0.3s ease;
+  }
+  
+  .aryam-navbar-scrolled .aryam-navbar-inner {
+    height: 76px;
+    border-bottom-color: transparent;
+  }
+  
+  /* INNER PAGES */
+  
+  .aryam-inner-shell .garzeh-page {
+    padding-top: var(--aryam-nav-height);
+  }
+  
+  /* ===================================
+     LOGO
+  =================================== */
+  
+  .aryam-logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  
+    gap: 11px;
+  
+    direction: rtl;
+  
+    color: var(--aryam-wine);
+  
+    text-decoration: none;
+  
+    flex-shrink: 0;
+  }
+  
+  .aryam-logo-text {
+    font-family: "Amiri", "Traditional Arabic", serif;
+  
+    font-size: 48px;
+    font-weight: 700;
+  
+    line-height: 1.2;
+  
+    color: var(--aryam-wine);
+  }
+  
+  .aryam-logo-motif {
+    width: 31px;
+    height: 31px;
+  
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    color: #8b2736;
+  
+    transition: transform 0.4s ease;
+  }
+  
+  .aryam-logo-motif svg {
+    width: 100%;
+    height: 100%;
+  }
+  
+  .aryam-logo:hover .aryam-logo-motif {
+    transform: rotate(45deg);
+  }
+  
+  /* ===================================
+     NAVIGATION LINKS
+  =================================== */
+  
+  .aryam-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    gap: clamp(24px, 3.5vw, 65px);
+  }
+  
+  .aryam-nav-link {
+    position: relative;
+  
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  
+    gap: 7px;
+  
+    min-height: 44px;
+  
+    background: transparent;
+    border: none;
+  
+    color: var(--aryam-text);
+  
+    text-decoration: none;
+  
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 500;
+  
+    cursor: pointer;
+    white-space: nowrap;
+  
+    padding: 0;
+  
+    transition: color 0.25s ease;
+  }
+  
+  .aryam-nav-link:hover {
+    color: var(--aryam-wine);
+  }
+  
+  .aryam-nav-link::after {
+    content: "";
+  
+    position: absolute;
+  
+    bottom: -3px;
+    left: 0;
+  
+    width: 100%;
+    height: 1.5px;
+  
+    background: var(--aryam-wine);
+  
+    transform: scaleX(0);
+  
+    transition: transform 0.3s ease;
+  }
+  
+  .aryam-nav-link:hover::after,
+  .aryam-nav-link.is-active::after {
+    transform: scaleX(1);
+  }
+  
+  .aryam-nav-link.is-active {
+    color: var(--aryam-wine);
+  }
+  
+  /* ===================================
+     DROPDOWN MENU
+  =================================== */
+  
+  .aryam-dropdown {
+    position: relative;
+  }
+  
+  .aryam-dropdown svg,
+  .aryam-mobile-nav button svg {
+    transition: transform 0.25s ease;
+  }
+  
+  .aryam-chevron-open {
+    transform: rotate(180deg);
+  }
+  
+  .aryam-dropdown-list {
+    position: absolute;
+  
+    top: calc(100% + 18px);
+    inset-inline-start: 0;
+  
+    width: 235px;
+  
+    display: flex;
+    flex-direction: column;
+  
+    background: #fffaf4;
+  
+    border: 1px solid rgba(120, 31, 52, 0.1);
+  
+    border-radius: 12px;
+  
+    padding: 9px;
+  
+    box-shadow: 0 14px 35px rgba(64, 34, 22, 0.12);
+  
+    animation: aryamDropdown 0.22s ease;
+  
+    z-index: 1001;
+  }
+  
+  .aryam-dropdown-list a {
+    display: flex;
+    align-items: center;
+  
+    min-height: 44px;
+  
+    padding: 10px 15px;
+  
+    color: var(--aryam-text);
+  
+    font-size: 15px;
+  
+    text-decoration: none;
+  
+    border-radius: 7px;
+  
+    transition:
+      background 0.2s ease,
+      color 0.2s ease;
+  }
+  
+  .aryam-dropdown-list a:hover {
+    background: #f3e5dc;
+    color: var(--aryam-wine);
+  }
+  
+  .aryam-dropdown-list .aryam-dropdown-all {
+    color: var(--aryam-wine);
+    font-weight: 600;
+  
+    border-bottom: 1px solid #eaded2;
+  
+    margin-bottom: 5px;
+  }
+  
+  @keyframes aryamDropdown {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+  
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  /* ===================================
+     ACTION BUTTONS
+  =================================== */
+  
+  .aryam-navbar-actions {
+    display: flex;
+    align-items: center;
+  
+    gap: 25px;
+  
+    flex-shrink: 0;
+  }
+  
+  /* DESIGN BUTTON */
+  
+  .aryam-design-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  
+    gap: 10px;
+  
+    min-height: 46px;
+  
+    padding: 10px 23px;
+  
+    background: var(--aryam-wine);
+  
+    border: 1px solid var(--aryam-wine);
+  
+    border-radius: 7px;
+  
+    color: #ffffff;
+  
+    font-size: 15px;
+    font-weight: 500;
+  
+    text-decoration: none;
+  
+    white-space: nowrap;
+  
+    transition:
+      background 0.25s ease,
+      transform 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+  
+  .aryam-design-btn:hover {
+    background: var(--aryam-dark-wine);
+  
+    color: #ffffff;
+  
+    transform: translateY(-2px);
+  
+    box-shadow: 0 6px 14px rgba(120, 31, 52, 0.18);
+  }
+  
+  /* LANGUAGE BUTTON */
+  
+  .aryam-language-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  
+    gap: 8px;
+  
+    min-height: 44px;
+  
+    background: transparent;
+  
+    border: 0;
+  
+    color: var(--aryam-text);
+  
+    font-family: inherit;
+    font-size: 15px;
+  
+    cursor: pointer;
+  
+    transition: color 0.2s ease;
+  }
+  
+  .aryam-language-btn:hover {
+    color: var(--aryam-wine);
+  }
+  
+  /* ACCESSIBILITY */
+  
+  .aryam-navbar a:focus-visible,
+  .aryam-navbar button:focus-visible {
+    outline: 2px solid var(--aryam-wine);
+    outline-offset: 5px;
+  }
+  
+  /* ===================================
+     MOBILE MENU
+  =================================== */
+  
+  .aryam-menu-btn {
+    display: none;
+  
+    align-items: center;
+    justify-content: center;
+  
+    width: 44px;
+    height: 44px;
+  
+    background: transparent;
+    border: 0;
+  
+    color: var(--aryam-wine);
+  
+    cursor: pointer;
+  }
+  
+  .aryam-mobile-nav {
+    display: none;
+  }
+  
+  /* ===================================
+     FOOTER LOGO
+  =================================== */
+  
+  .footer .aryam-logo,
+  .footer .aryam-logo-text,
+  .footer .aryam-logo-motif {
+    color: inherit;
+  }
+  
+  .footer .aryam-logo-text {
+    font-size: 42px;
+  }
+  
+  /* ===================================
+     TABLET
+  =================================== */
+  
+  @media (max-width: 1150px) {
+  
+    .aryam-navbar-inner {
+      width: 90%;
+      gap: 20px;
+    }
+  
+    .aryam-navigation {
+      gap: 24px;
+    }
+  
+    .aryam-nav-link {
+      font-size: 15px;
+    }
+  
+    .aryam-logo-text {
+      font-size: 40px;
+    }
+  
+    .aryam-navbar-actions {
+      gap: 14px;
+    }
+  
+    .aryam-design-btn {
+      padding: 10px 16px;
+      font-size: 14px;
+    }
+  
+  }
+  
+  /* ===================================
+     MOBILE
+  =================================== */
+  
+  @media (max-width: 960px) {
+  
+    .garzeh-shell {
+      --aryam-nav-height: 74px;
+    }
+  
+    .aryam-navbar {
+      background: rgba(250, 245, 237, 0.96);
+      backdrop-filter: blur(12px);
+    }
+  
+    .aryam-navbar-inner,
+    .aryam-navbar-scrolled .aryam-navbar-inner {
+      width: 90%;
+      height: 74px;
+    }
+  
+    .aryam-navigation {
+      display: none;
+    }
+  
+    .aryam-menu-btn {
+      display: inline-flex;
+    }
+  
+    .aryam-logo-text {
+      font-size: 37px;
+    }
+  
+    .aryam-logo-motif {
+      width: 25px;
+      height: 25px;
+    }
+  
+    .aryam-navbar-actions {
+      gap: 15px;
+    }
+  
+    .aryam-mobile-nav {
+      display: flex;
+      flex-direction: column;
+  
+      background: #fffaf4;
+  
+      padding: 15px 5% 25px;
+  
+      max-height: calc(100dvh - 74px);
+  
+      overflow-y: auto;
+  
+      box-shadow: 0 14px 28px rgba(51, 25, 13, 0.1);
+  
+      animation: aryamDropdown 0.25s ease;
+    }
+  
+    .aryam-mobile-nav > a,
+    .aryam-mobile-nav > button {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+  
+      min-height: 52px;
+  
+      padding: 12px 5px;
+  
+      background: transparent;
+  
+      border: 0;
+      border-bottom: 1px solid #ecdfd2;
+  
+      color: var(--aryam-text);
+  
+      font-family: inherit;
+      font-size: 16px;
+      text-decoration: none;
+  
+      cursor: pointer;
+    }
+  
+    .aryam-mobile-categories {
+      display: flex;
+      flex-direction: column;
+  
+      padding-inline-start: 20px;
+  
+      background: #f8eee5;
+  
+      border-radius: 8px;
+    }
+  
+    .aryam-mobile-categories a {
+      display: flex;
+      align-items: center;
+  
+      min-height: 44px;
+  
+      padding: 10px;
+  
+      color: var(--aryam-text);
+  
+      font-size: 14px;
+  
+      text-decoration: none;
+    }
+  
+    .aryam-mobile-nav .aryam-mobile-design {
+      justify-content: center;
+      gap: 10px;
+  
+      margin-top: 20px;
+  
+      background: var(--aryam-wine);
+  
+      color: white;
+  
+      border-radius: 7px;
+    }
+  
+    .aryam-home-shell .garzeh-page {
+      padding-top: 74px;
+    }
+  
+  }
+  
+  @media (max-width: 600px) {
+  
+    .aryam-design-btn {
+      display: none;
+    }
+  
+    .aryam-navbar-actions {
+      gap: 12px;
+    }
+  
+    .aryam-language-btn {
+      font-size: 14px;
+    }
+  
+    .aryam-logo-text {
+      font-size: 35px;
+    }
+  
+  }
+  
+  /* REDUCED MOTION */
+  
+  @media (prefers-reduced-motion: reduce) {
+  
+    .aryam-navbar *,
+    .aryam-navbar {
+      animation: none;
+      transition: none;
+    }
+  
+  }
+  /* Navbar positioning fix */
+
+.aryam-navbar {
+    position: sticky;
+    top: 0;
+    background: #f5ebdf;
+    z-index: 1000;
+  }
+  
+  .aryam-navbar-inner {
+    height: 82px;
+    border-bottom: none;
+  }
+  
+  .aryam-navbar-scrolled {
+    background: rgba(250, 245, 237, 0.92);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 4px 20px rgba(70, 35, 20, 0.06);
+  }
+  
+  .aryam-home-shell .garzeh-page,
+  .aryam-inner-shell .garzeh-page {
+    padding-top: 0;
+  }
+  
+  @media (max-width: 960px) {
+    .aryam-navbar-inner {
+      height: 72px;
+    }
+  }
+  /* ===================================
+   FLOATING GLASS NAVBAR
+=================================== */
+
+.aryam-navbar {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+  
+    padding: 14px 0;
+  
+    background: #e8d5c3;
+  
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  
+    isolation: isolate;
+  }
+  
+  /* Hero inspired background */
+  
+  .aryam-home-shell .aryam-navbar:not(.aryam-navbar-scrolled)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  
+    background-image: url("/images/aryam-hero.png");
+    background-position: center top;
+    background-size: 100% 7000%;
+    background-repeat: no-repeat;
+  
+    filter: blur(6px);
+    clip-path: inset(0);
+  }
+  
+  /* Glass container */
+  
+  .aryam-navbar-inner,
+  .aryam-navbar-scrolled .aryam-navbar-inner {
+    width: 90%;
+    max-width: 1650px;
+    height: 74px;
+  
+    margin: 0 auto;
+    padding: 0 38px;
+  
+    background: rgba(255, 250, 243, 0.42);
+  
+    backdrop-filter: blur(20px) saturate(130%);
+    -webkit-backdrop-filter: blur(20px) saturate(130%);
+  
+    border: 1px solid rgba(255, 255, 255, 0.65);
+  
+    border-radius: 20px;
+  
+    box-shadow:
+      0 8px 30px rgba(78, 40, 20, 0.07),
+      inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  
+    transition: all 0.3s ease;
+  }
+  
+  /* Scroll */
+  
+  .aryam-navbar-scrolled {
+    background: transparent;
+    box-shadow: none;
+  }
+  
+  .aryam-navbar-scrolled .aryam-navbar-inner {
+    background: rgba(255, 250, 244, 0.85);
+  
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+  
+    box-shadow: 0 8px 30px rgba(60, 30, 15, 0.1);
+  }
+  
+  /* Logo */
+  
+  .aryam-logo-text {
+    font-size: 42px;
+    color: #761e32;
+  }
+  
+  .aryam-logo-motif {
+    width: 27px;
+    height: 27px;
+  }
+  
+  /* Navigation */
+  
+  .aryam-nav-link {
+    font-size: 16px;
+    font-weight: 500;
+    color: #38271f;
+  }
+  
+  .aryam-nav-link::after {
+    height: 2px;
+    bottom: 0;
+    border-radius: 10px;
+  }
+  
+  /* Design button */
+  
+  .aryam-design-btn {
+    background: #781f34;
+    border: none;
+    border-radius: 12px;
+  
+    min-height: 44px;
+    padding: 10px 24px;
+  
+    box-shadow: 0 4px 12px rgba(120, 31, 52, 0.12);
+  
+    transition: all 0.3s ease;
+  }
+  
+  .aryam-design-btn:hover {
+    background: #591426;
+    transform: translateY(-2px);
+  }
+  
+  /* Page positioning */
+  
+  .aryam-home-shell .garzeh-page,
+  .aryam-inner-shell .garzeh-page {
+    padding-top: 0;
+  }
+  
+  /* Mobile */
+  
+  @media (max-width: 960px) {
+    .aryam-navbar {
+      padding: 10px 0;
+    }
+  
+    .aryam-navbar-inner,
+    .aryam-navbar-scrolled .aryam-navbar-inner {
+      width: 94%;
+      height: 66px;
+      padding: 0 18px;
+      border-radius: 16px;
+    }
+  
+    .aryam-logo-text {
+      font-size: 34px;
+    }
+  
+    .aryam-mobile-nav {
+      width: 94%;
+      margin: 8px auto;
+      border-radius: 16px;
+      background: rgba(255, 250, 244, 0.97);
+      backdrop-filter: blur(20px);
+    }
+  }
+  /* Clean Aryam Navbar */
+
+.aryam-navbar {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    padding: 0;
+    background: rgba(242, 226, 210, 0.78);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: none;
+    box-shadow: none;
+    border-radius: 0;
+  }
+  
+  .aryam-navbar::before {
+    display: none !important;
+  }
+  
+  .aryam-navbar .aryam-navbar-inner {
+    width: 86%;
+    max-width: 1600px;
+    height: 80px;
+    margin: 0 auto;
+    padding: 0;
+  
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  
+  .aryam-navbar-scrolled {
+    background: rgba(255, 249, 241, 0.88);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+  
+  @media (max-width: 960px) {
+    .aryam-navbar .aryam-navbar-inner {
+      width: 92%;
+      height: 70px;
+    }
+  }
+  /* Transparent Navbar */
+
+.aryam-navbar {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+.aryam-navbar::before {
+  display: none !important;
+}
+
+.aryam-navbar .aryam-navbar-inner {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* عند السكرول */
+
+.aryam-navbar.aryam-navbar-scrolled {
+  background: rgba(255, 250, 243, 0.82) !important;
+  backdrop-filter: blur(18px) !important;
+  -webkit-backdrop-filter: blur(18px) !important;
+}
+.aryam-shop-link { color:#651d32; white-space:nowrap; font-size:13px; }
+@media(max-width:1150px){.aryam-shop-link{display:none}.aryam-navigation{display:none!important}.aryam-menu-btn{display:inline-flex!important}}
+@media(max-width:480px){.aryam-navbar-actions{gap:8px}.aryam-design-btn{display:none!important}}
+@media(max-width:1150px){.aryam-mobile-nav{display:flex;flex-direction:column;background:#fffaf4;padding:15px 5% 25px;max-height:calc(100dvh - 80px);overflow-y:auto;gap:12px}.aryam-mobile-nav>a,.aryam-mobile-nav>button{padding:10px;text-align:start}}
+
+/* Dark-mode navigation: local tokens override the light shell palette. */
+html.dark .aryam-navbar {
+  --aryam-text: #f4e8df;
+  --aryam-wine: #f2b6c7;
+  --aryam-dark-wine: #a85b72;
+  color: var(--aryam-text);
+  background: #30272e !important;
+}
+html.dark .aryam-navbar .aryam-nav-link,
+html.dark .aryam-navbar .aryam-navbar-actions > a:not(.aryam-design-btn),
+html.dark .aryam-navbar :is(.aryam-language-btn,.aryam-menu-btn,.ary-theme-toggle),
+html.dark .aryam-navbar .aryam-mobile-nav > :is(a,button):not(.aryam-mobile-design),
+html.dark .aryam-navbar .aryam-mobile-categories a,
+html.dark .aryam-navbar .aryam-dropdown-list a {
+  color: var(--aryam-text);
+}
+html.dark .aryam-navbar :is(.aryam-logo,.aryam-logo-text,.aryam-logo-motif),
+html.dark .aryam-navbar .aryam-nav-link.is-active,
+html.dark .aryam-navbar .aryam-dropdown-list .aryam-dropdown-all {
+  color: var(--aryam-wine);
+}
+html.dark .aryam-navbar :is(.aryam-nav-link,.aryam-language-btn,.aryam-menu-btn):hover,
+html.dark .aryam-navbar .aryam-navbar-actions > a:not(.aryam-design-btn):hover,
+html.dark .aryam-navbar .aryam-mobile-nav a:not(.aryam-mobile-design):hover {
+  color: var(--aryam-wine);
+}
+html.dark .aryam-navbar :is(.aryam-dropdown-list,.aryam-mobile-nav,.aryam-mobile-categories) {
+  background: #30272e !important;
+  border-color: #57434e;
+}
+html.dark .aryam-navbar .aryam-dropdown-list a:hover {
+  background: #49343f;
+  color: var(--aryam-wine);
+}
+html.dark .aryam-navbar .aryam-mobile-nav > :is(a,button),
+html.dark .aryam-navbar .aryam-dropdown-all { border-color: #57434e; }
+html.dark .aryam-navbar :is(.aryam-design-btn,.aryam-mobile-design) {
+  background: #853e55 !important;
+  color: #fff !important;
+}
+html.dark .aryam-navbar :is(.aryam-design-btn,.aryam-mobile-design):hover {
+  background: #9b4e65 !important;
+}

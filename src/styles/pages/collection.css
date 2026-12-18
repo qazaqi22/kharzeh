@@ -1,0 +1,23 @@
+.collection-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-block: 1px solid var(--border);
+  padding: 15px 0;
+  margin-bottom: 30px;
+}
+
+.collection-toolbar select {
+  border: 0;
+  background: transparent;
+  color: var(--primary);
+  max-width: 180px;
+}
+
+.product-origin {
+  margin-top: 7px;
+  color: var(--muted-foreground, #81796d);
+  font-size: 10px;
+  letter-spacing: .02em;
+}
+.ary-filters{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:20px;padding:20px;background:#f0e8de;border-radius:12px}.ary-filters label{display:grid;gap:5px;flex:1;min-width:130px}.ary-filters input,.ary-filters select,.ary-filters button{border:1px solid #c9b9aa;border-radius:6px;padding:10px;background:white;min-width:0;max-width:100%;min-height:44px}.ary-filters input[type=search]{flex:2;min-width:160px}.ary-filters button[aria-pressed=true]{background:#651d32;color:white}.collection-toolbar{flex-wrap:wrap;gap:12px}
